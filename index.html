@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+
+  <!-- Preload bootstrap and loader assets while parsing head -->
+  <link rel="preload" href="flutter_bootstrap.js" as="script" fetchpriority="high">
+  <link rel="preload" href="css/loader.css" as="style">
+  <link rel="preload" href="assets/annam_loading.json" as="fetch" crossorigin="anonymous">
+
+  <!-- Apply saved theme and warm up Lottie JSON in parallel before first paint -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('GetStorage');
+        var data = raw ? JSON.parse(raw) : null;
+        var dark = data && (data.themeMode === 'dark' || (data.isDarkMode === true && data.themeMode !== 'light'));
+        if (!data || data.themeMode === 'system') {
+          dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (_) {}
+
+      if (typeof fetch === 'function') {
+        window.__annamLottiePromise = fetch('assets/annam_loading.json', { cache: 'force-cache' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      }
+    })();
+  </script>
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="AnnamCambodia">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>AnnamCambodia</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/loader.css">
+
+  <script src="src/model/loader_model.js" defer></script>
+  <script src="src/view/loader_view.js" defer></script>
+  <script src="src/controller/loader_controller.js" defer></script>
+</head>
+<body>
+  <div id="matcha-boot-loader" aria-hidden="true"></div>
+  <div id="annam-loader-overlay" role="status" aria-label="Loading AnnamCambodia">
+    <div class="annam-loader-stage">
+      <div class="annam-fallback-ring" aria-hidden="true"></div>
+      <canvas id="annam-lottie-canvas"></canvas>
+    </div>
+  </div>
+
+  <script src="flutter_bootstrap.js" async fetchpriority="high"></script>
+</body>
+</html>
