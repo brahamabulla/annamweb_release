@@ -17,23 +17,27 @@
     }
 
     /**
-     * Reads saved Flutter GetStorage theme mode or falls back to OS dark mode.
+    * Reads the shared_preferences theme mode or falls back to OS dark mode.
      * @returns {boolean}
      */
     static detectDarkMode() {
       try {
-        const raw = global.localStorage ? global.localStorage.getItem('GetStorage') : null;
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            if (parsed.themeMode === 'dark') return true;
-            if (parsed.themeMode === 'light') return false;
-            if (parsed.isDarkMode === true) return true;
-            if (parsed.isDarkMode === false && parsed.themeMode !== 'system') {
-              return false;
-            }
-          }
+        const storage = global.localStorage;
+        const themeMode = storage
+          ? JSON.parse(storage.getItem('flutter.themeMode') || 'null')
+          : null;
+        const isDarkMode = storage
+          ? JSON.parse(storage.getItem('flutter.isDarkMode') || 'null')
+          : null;
+        if (themeMode === 'dark') return true;
+        if (themeMode === 'light') return false;
+        if (themeMode === 'system') {
+          return Boolean(
+            global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches
+          );
         }
+        if (isDarkMode === true) return true;
+        if (isDarkMode === false) return false;
       } catch (_) {
         // Ignore storage read/parse errors in private browsing contexts.
       }

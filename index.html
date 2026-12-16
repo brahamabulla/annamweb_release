@@ -16,10 +16,10 @@
   <script>
     (function () {
       try {
-        var raw = localStorage.getItem('GetStorage');
-        var data = raw ? JSON.parse(raw) : null;
-        var dark = data && (data.themeMode === 'dark' || (data.isDarkMode === true && data.themeMode !== 'light'));
-        if (!data || data.themeMode === 'system') {
+        var themeMode = JSON.parse(localStorage.getItem('flutter.themeMode') || 'null');
+        var isDarkMode = JSON.parse(localStorage.getItem('flutter.isDarkMode') || 'null');
+        var dark = themeMode === 'dark' || (isDarkMode === true && themeMode !== 'light');
+        if (themeMode === 'system' || themeMode == null) {
           dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         }
         if (dark) document.documentElement.classList.add('dark');
